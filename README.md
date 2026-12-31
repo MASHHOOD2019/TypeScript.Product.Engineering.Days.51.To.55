@@ -37,6 +37,49 @@ npx tsc && node --test
 
 ![Day 51 actual test output](docs/screenshots/day-51-output.svg)
 
+## Day 53: Maintenance Due Engine (TypeScript)
+
+[`day-53-maintenance-due-engine/`](day-53-maintenance-due-engine/) -
+preventive maintenance falls due two ways: by calendar (lubrication,
+statutory inspection) and by use (compressor oil every 2,000 running
+hours). A spreadsheet of dates over-services idle machines and
+under-services triple-shift ones; a meter plan nobody feeds never
+fires. This engine evaluates both triggers and takes whichever comes
+first.
+
+Research basis: CMMS practice separates calendar, floating
+(from-completion) and meter triggers, with hybrid plans firing on
+whichever arrives first. The details that break real schedules are
+lead time (the work order must appear before it is due), tolerance or
+grace (how late still counts as on time), missed-occurrence handling
+(a late fixed-calendar job must not stack duplicate work orders), and
+meter-reading discipline. Sources:
+https://www.fastmaintenancesoftware.com/learn/how-to-create-preventive-maintenance-schedule
+and https://www.tryharmony.ai/pm-scheduling-in-a-cmms
+
+Design: strict TypeScript, no `any`, `evaluate(plan, state, now)` is a
+pure function with time injected. Calendar and meter triggers evaluate
+independently; the most severe status wins and the result names which
+trigger fired. Fixed mode keeps an uncompleted occurrence at its
+original due date however many grid dates pass, and a completion
+advances to the first grid date after it, so missed occurrences
+collapse instead of stacking. Lead and grace windows have exact
+boundaries, overdue escalation scales with missed intervals and
+criticality, an open work order suppresses duplicate creation without
+hiding the true status, and inconsistent state (meter regression,
+missing reading) returns a data-error status instead of a silent
+not-due.
+
+Tests: 15/15 node:test cases pass via Node type-stripping, including
+exact lead/grace boundaries and both hybrid directions.
+
+```bash
+cd day-53-maintenance-due-engine
+node --test maintenance.test.ts
+```
+
+![Day 53 actual test output](docs/screenshots/day-53-output.svg)
+
 ## Contributors
 
 - **Mashhood Ali** ([@MASHHOOD2019](https://github.com/MASHHOOD2019)) - author and maintainer.

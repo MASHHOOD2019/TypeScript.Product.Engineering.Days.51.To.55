@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="481" viewBox="0 0 980 481"><rect width="980" height="481" rx="10" fill="#0b1020"/><circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/><text x="88" y="25" fill="#8b9bb4" font-family="monospace" font-size="13">Day 53 - TypeScript.Product.Engineering.Days.51.To.55 - actual test output</text><text x="18" y="58" fill="#d6deeb" font-family="monospace" font-size="13">✔ calendar floating: next due drifts from last completion (11.883149ms)</text>
+<text x="18" y="77" fill="#d6deeb" font-family="monospace" font-size="13">✔ lead and grace boundaries are exact (0.726228ms)</text>
+<text x="18" y="96" fill="#d6deeb" font-family="monospace" font-size="13">✔ fixed mode: missed occurrences collapse to one, nextDueAt does not advance (0.395202ms)</text>
+<text x="18" y="115" fill="#d6deeb" font-family="monospace" font-size="13">✔ fixed mode: very late completion advances by whole intervals past completion (0.271056ms)</text>
+<text x="18" y="134" fill="#d6deeb" font-family="monospace" font-size="13">✔ fixed mode: early completion moves to the following grid date (0.217316ms)</text>
+<text x="18" y="153" fill="#d6deeb" font-family="monospace" font-size="13">✔ meter trigger with lead/grace unit boundaries (0.882322ms)</text>
+<text x="18" y="172" fill="#d6deeb" font-family="monospace" font-size="13">✔ hybrid whichever-first: meter fires before calendar (0.389564ms)</text>
+<text x="18" y="191" fill="#d6deeb" font-family="monospace" font-size="13">✔ hybrid whichever-first: calendar fires before meter; both when both fire (0.484166ms)</text>
+<text x="18" y="210" fill="#d6deeb" font-family="monospace" font-size="13">✔ overdue escalation by interval multiples and criticality, capped at 5 (0.3938ms)</text>
+<text x="18" y="229" fill="#d6deeb" font-family="monospace" font-size="13">✔ open work order suppresses duplicate creation but not the status (0.677405ms)</text>
+<text x="18" y="248" fill="#d6deeb" font-family="monospace" font-size="13">✔ meter regression is a data error, never silently not-due (0.384806ms)</text>
+<text x="18" y="267" fill="#d6deeb" font-family="monospace" font-size="13">✔ missing meter reading and future completion are data errors (0.20067ms)</text>
+<text x="18" y="286" fill="#d6deeb" font-family="monospace" font-size="13">✔ never completed: first due from startsAt / anchor / meter baseline 0 (0.346729ms)</text>
+<text x="18" y="305" fill="#d6deeb" font-family="monospace" font-size="13">✔ epoch-ms now is accepted and reason names the trigger (0.197105ms)</text>
+<text x="18" y="324" fill="#d6deeb" font-family="monospace" font-size="13">✔ validation errors throw for malformed plans (0.969062ms)</text>
+<text x="18" y="343" fill="#d6deeb" font-family="monospace" font-size="13">ℹ tests 15</text>
+<text x="18" y="362" fill="#d6deeb" font-family="monospace" font-size="13">ℹ suites 0</text>
+<text x="18" y="381" fill="#d6deeb" font-family="monospace" font-size="13">ℹ pass 15</text>
+<text x="18" y="400" fill="#d6deeb" font-family="monospace" font-size="13">ℹ fail 0</text>
+<text x="18" y="419" fill="#d6deeb" font-family="monospace" font-size="13">ℹ cancelled 0</text>
+<text x="18" y="438" fill="#d6deeb" font-family="monospace" font-size="13">ℹ skipped 0</text>
+<text x="18" y="457" fill="#d6deeb" font-family="monospace" font-size="13">ℹ todo 0</text>
+<text x="18" y="476" fill="#d6deeb" font-family="monospace" font-size="13">ℹ duration_ms 263.281468</text></svg>
