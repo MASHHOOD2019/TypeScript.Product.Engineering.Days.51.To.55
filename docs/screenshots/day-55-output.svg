@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="576" viewBox="0 0 980 576"><rect width="980" height="576" rx="10" fill="#0b1020"/><circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/><text x="88" y="25" fill="#8b9bb4" font-family="monospace" font-size="13">Day 55 - TypeScript.Product.Engineering.Days.51.To.55 - actual test output</text><text x="18" y="58" fill="#d6deeb" font-family="monospace" font-size="13">▶ stable hash and bucketing</text>
+<text x="18" y="77" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ hash is deterministic and unsigned (3.755697ms)</text>
+<text x="18" y="96" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ bucket stays in 0..9999 (2.647364ms)</text>
+<text x="18" y="115" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ same subject, different flag, decorrelated bucket exists (0.524277ms)</text>
+<text x="18" y="134" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ rollout distribution is roughly uniform at 25 percent (14.296437ms)</text>
+<text x="18" y="153" fill="#d6deeb" font-family="monospace" font-size="13">✔ stable hash and bucketing (23.477255ms)</text>
+<text x="18" y="172" fill="#d6deeb" font-family="monospace" font-size="13">▶ percentage rollout</text>
+<text x="18" y="191" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ 0 percent includes nobody, 100 percent includes everybody (5.97656ms)</text>
+<text x="18" y="210" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ evaluation is sticky for the same subject (2.334124ms)</text>
+<text x="18" y="229" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ raising the percentage never removes an included subject (2.324579ms)</text>
+<text x="18" y="248" fill="#d6deeb" font-family="monospace" font-size="13">✔ percentage rollout (11.324666ms)</text>
+<text x="18" y="267" fill="#d6deeb" font-family="monospace" font-size="13">▶ targeting rules</text>
+<text x="18" y="286" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ eq rule matches and beats a 0 percent rollout (0.810166ms)</text>
+<text x="18" y="305" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ in rule matches any listed value (0.351438ms)</text>
+<text x="18" y="324" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ gt rule needs a strictly greater number (0.401763ms)</text>
+<text x="18" y="343" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ semverGte and semverGt compare version parts numerically (0.735524ms)</text>
+<text x="18" y="362" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ first matching rule wins and can serve false (0.267582ms)</text>
+<text x="18" y="381" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ missing attribute never matches (0.149404ms)</text>
+<text x="18" y="400" fill="#d6deeb" font-family="monospace" font-size="13">✔ targeting rules (3.678231ms)</text>
+<text x="18" y="419" fill="#d6deeb" font-family="monospace" font-size="13">▶ kill switch, schedule, prerequisites, errors</text>
+<text x="18" y="438" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ kill switch beats rules and 100 percent rollout (0.357397ms)</text>
+<text x="18" y="457" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ schedule window is start inclusive, end exclusive (0.211247ms)</text>
+<text x="18" y="476" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ prerequisite must evaluate to the required value (0.245769ms)</text>
+<text x="18" y="495" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ prerequisite chain passes when every link is on (0.153661ms)</text>
+<text x="18" y="514" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ prerequisite cycle fails closed instead of recursing forever (0.229875ms)</text>
+<text x="18" y="533" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ unknown flag returns the caller fallback with an error reason (0.202624ms)</text>
+<text x="18" y="552" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ invalid configuration is rejected at construction (1.215665ms)</text>
+<text x="18" y="571" fill="#d6deeb" font-family="monospace" font-size="13">  ✔ evaluateAll returns one evaluation per flag (0.236495ms)</text></svg>

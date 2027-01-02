@@ -80,6 +80,23 @@ node --test maintenance.test.ts
 
 ![Day 53 actual test output](docs/screenshots/day-53-output.svg)
 
+## Day 55: Feature Flag Engine (TypeScript)
+
+[`day-55-feature-flag-engine/`](day-55-feature-flag-engine/) - Strict TypeScript feature flag evaluator with deterministic percentage rollout, targeting rules, prerequisites, a kill switch, schedule windows, and machine readable reason codes for every decision.
+
+Research basis: Production flag systems evaluate in a fixed order, checking whether targeting is off, then prerequisites, then individual and rule targeting, and they return both a value and an evaluation reason so operators can explain any decision after the fact, as documented in LaunchDarkly's flag evaluation rules (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules). Percentage rollouts in those systems are never random per request; they hash a stable subject key together with the flag key into a fixed bucket range, so the same subject always lands in the same bucket, different flags decorrelate, and raising the percentage only adds subjects, a pattern described in detail in the targeting and rollouts chapter at ShipSilently Academy (https://www.shipsilently.com/academy/targeting-and-rollouts/).
+
+Design: `FlagEngine` validates its configuration at construction (percentage range, duplicate keys, schedule order) and then evaluates in one documented order: unknown flag returns the caller fallback with `ERROR_UNKNOWN_FLAG`, an engaged kill switch forces off, an inactive schedule window forces off, prerequisites are checked recursively with a cycle guard that fails closed, the first matching targeting rule wins (operators `eq`, `in`, `gt`, `semverGte`, `semverGt`, with rules able to serve false), and finally a stable FNV-1a hash of `flagKey:subjectKey` maps the subject to a bucket in 0..9999 that is compared against the rollout threshold. Every evaluation returns the value, a reason code, and the bucket, rule id, or failed prerequisite that decided it. The code uses erasable TypeScript syntax only (interfaces, type aliases, unions), so Node can run it directly through type-stripping with no build step, while `tsconfig.json` keeps full strict checking for editors and CI.
+
+Tests: 21/21 passing with `node --test` on Node v24.22.1 using native type-stripping, covering hash determinism, bucket range, cross-flag decorrelation, rollout distribution at 25 percent, sticky evaluation, monotonic inclusion when the percentage rises, every targeting operator including numeric semver comparison (1.10.0 above 1.9.9), first-match and serve-false rules, kill switch precedence, schedule boundaries, prerequisite chains and cycles, unknown-flag fallback, and configuration validation.
+
+```bash
+cd day-55-feature-flag-engine
+node --test flags.test.ts
+```
+
+![Day 55 actual test output](docs/screenshots/day-55-output.svg)
+
 ## Contributors
 
 - **Mashhood Ali** ([@MASHHOOD2019](https://github.com/MASHHOOD2019)) - author and maintainer.
